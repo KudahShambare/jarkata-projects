@@ -41,7 +41,7 @@ How to mark: change `[ ]` to `[x]`
 - [x] Return `String`, `Map`, Object, `List<Object>`
 - [ ] Understand Jackson auto-converts Java object -> JSON
 - [ ] Understand getters are required for JSON (or use Records)
-- [ ] `@PostMapping` + `@RequestBody` - receive JSON
+- [x] `@PostMapping` + `@RequestBody` - receive JSON
 - [ ] `@PutMapping` - update
 - [ ] `@PatchMapping` - partial update
 - [ ] `@DeleteMapping` - delete
