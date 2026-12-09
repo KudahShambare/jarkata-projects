@@ -12,6 +12,7 @@ How to mark: change `[ ]` to `[x]`
 - [ ] Understand `pom.xml` - dependencies, plugins
 - [x] Understand Maven wrapper `./mvnw` / `mvnw.cmd`
 - [x] Run app with `mvnw spring-boot:run` and from IDE
+- [ ] Understand `mvnw clean spring-boot:run` vs incremental build (`Nothing to compile`)
 - [ ] Understand `application.properties` - port, config
 - [ ] Understand base package scanning rule
 - [x] Create clean package structure: `controllers/`, `services/`, `repositories/`, `models/`, `config/`
@@ -61,6 +62,7 @@ How to mark: change `[ ]` to `[x]`
 - [ ] Global exception handling with `@ControllerAdvice` / `@RestControllerAdvice`
 - [ ] Custom exceptions: `NotFoundException`, `BadRequestException`
 - [ ] Standard API response wrapper - `ApiResponse<T>(success, message, data)`
+- [ ] Understand `AuthenticationEntryPoint` (`401` / `ERR_AUTH`) vs `AccessDeniedHandler` (`403`)
 - [ ] Handle 404, 400, 500 with clean JSON, not Whitelabel Error Page
 
 ## 5. Layered Architecture
@@ -89,18 +91,18 @@ How to mark: change `[ ]` to `[x]`
 - [ ] Pagination - `Pageable`, `Page<T>`, `PageRequest.of(page, size)`
 - [ ] Sorting - `Sort.by("name")`
 - [ ] `@Transactional` - when and why
-- [ ] Database migrations - Flyway / Liquibase
+- [ ] Database migrations - Flyway / Liquibase (validate & migrate on startup)
 - [ ] `spring.jpa.hibernate.ddl-auto` - `validate`, `update`, `create-drop`
 
 ## 7. Security & Auth
 
-- [ ] Spring Security basics - filter chain
+- [ ] Spring Security basics - filter chain & `SecurityContextHolder`
 - [ ] `SecurityConfig` with `@EnableWebSecurity`
-- [ ] Public vs protected endpoints
+- [ ] Public vs protected endpoints (`requestMatchers(...).permitAll()` vs `anyRequest().authenticated()`)
 - [ ] Password hashing with `BCryptPasswordEncoder` - never store plain passwords
 - [ ] `UserDetailsService` - load user for Spring Security
 - [ ] JWT - create token on login, validate on every request
-- [ ] `JwtFilter` - check `Authorization: Bearer <token>`
+- [ ] `JwtFilter` (`OncePerRequestFilter`) - check `Authorization: Bearer <token>` and pass through when missing
 - [ ] Roles - `USER`, `ADMIN`
 - [ ] `@PreAuthorize("hasRole('ADMIN')")` / method security
 - [ ] CORS - `CorsConfig` for frontend / mobile app
@@ -118,18 +120,18 @@ How to mark: change `[ ]` to `[x]`
 
 ## 9. Production Skills
 
-- [ ] Profiles - `application-dev.properties`, `application-prod.properties`
+- [ ] Profiles - `application-dev.properties`, `application-prod.properties` (`spring.profiles.active`)
 - [ ] Environment variables for secrets - never commit secrets
-- [ ] Logging - `log.info()`, log levels, `logging.level.*`
+- [ ] Logging - `log.info()`, log levels, `logging.level.*`, MDC (`requestId` / `userId`)
 - [ ] Actuator - `/actuator/health`, `/actuator/info`
-- [ ] Swagger / OpenAPI - document your API
+- [ ] Swagger / OpenAPI (`/swagger-ui.html`, `/v3/api-docs`) - document & test endpoints
 - [ ] Caching - `@Cacheable`, `@CacheEvict`
 - [ ] Async - `@Async`, `@EnableAsync`
 - [ ] Scheduled tasks - `@Scheduled`
 - [ ] File upload - `MultipartFile`
 - [ ] Send email - `JavaMailSender`
 - [ ] Rate limiting / Throttling
-- [ ] Docker - `Dockerfile`, `docker-compose.yml` for app + DB
+- [ ] Docker - `Dockerfile`, `docker-compose.yml` for app + DB (and Redis)
 - [ ] Deploy - Railway / Render / VPS / AWS
 - [ ] CI/CD - GitHub Actions - build + test on push
 
@@ -145,6 +147,6 @@ How to mark: change `[ ]` to `[x]`
 
 ## Notes
 
-- 
-- 
-- 
+- When `spring-boot:run` logs `Nothing to compile`, code/config edits were not recompiled—restart with `./mvnw clean spring-boot:run`.
+- If a public test endpoint like `/test` returns `ERR_AUTH` while `/swagger-ui.html` works, check `SecurityFilterChain` `permitAll()` rules and make sure `OncePerRequestFilter` doesn't block unauthenticated requests before authorization rules run.
+- Always fix Java syntax issues (missing semicolons, class visibility/imports) before re-running.
